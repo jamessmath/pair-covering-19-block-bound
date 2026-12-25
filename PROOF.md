@@ -4,7 +4,7 @@ Let $C(v,k,2)$ be the least number of $k$-element subsets of a $v$-element set t
 
 **Theorem.** If $2\le k<v$ and $15v\ge56k$, then $C(v,k,2)\ge19$.
 
-The key is to replace the original points by at most 18 weighted points while preserving every block load. The weights can be rational, but the number of blocks shared by two points stays integral. The proof exploits both facts. See the [literature review](LITERATURE.md) for related support reductions and the earlier computation for 71 points.
+The key is to replace the original points by at most 18 weighted points while preserving every block load. The weights can be rational, but the number of blocks shared by two points stays integral. The proof exploits both facts. See the [literature review](LITERATURE.md) for related support reductions and the example at scale one.
 
 ## 1. Reduce the support
 
@@ -68,7 +68,9 @@ If two distinct high points $i,j$ share at least two blocks, adding their two eq
 
 Every high point therefore meets each other supported point exactly once. Summing (1) over the ten high points yields $4R=10(75-T)$. With (2) this says $T=55$, contradicting $T\ge56$. This proves the theorem.
 
-## 4. Obtain equality at every scale
+## 4. An infinite family attaining the bound
+
+For the example at $s=1$, [Philip Morgan Brown](https://github.com/morganb180/ai-covering-designs/blob/e4ecb087c2def43328f7640240eb39cb42caee12/pair-covering-exact-values/SUMMARY.md#L49) previously reported a computational exclusion of 18 blocks. The argument above supplies a lower bound uniform in $s$.
 
 The [19 blocks](blocks.txt) of size 19 cover all $\binom{71}{2}=2485$ pairs. Lean checks the block sizes and the incidence mask of every point, then checks that every pair of masks shares a set bit. [A separate Python check](verify.py) enumerates pairs directly.
 
